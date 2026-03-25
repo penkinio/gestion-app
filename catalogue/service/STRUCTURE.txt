@@ -1,0 +1,90 @@
+-- ============================================================
+--  STRUCTURE SPRING BOOT + MYBATIS — SERVICE CATALOGUE
+--  Exemple complet illustrant l'architecture DDD par couche
+--  Les autres services suivent le même schéma
+-- ============================================================
+
+============================================================
+ catalogue/service/
+├── pom.xml
+├── Dockerfile
+└── src/
+    ├── main/
+    │   ├── java/com/gestion/catalogue/
+    │   │   │
+    │   │   ├── CatalogueApplication.java          ← @SpringBootApplication
+    │   │   │
+    │   │   ├── domain/
+    │   │   │   ├── aggregates/
+    │   │   │   │   ├── Produit.java               ← AggregateRoot
+    │   │   │   │   └── Categorie.java             ← AggregateRoot
+    │   │   │   ├── valueobjects/
+    │   │   │   │   ├── Reference.java             ← record immuable
+    │   │   │   │   ├── Prix.java                  ← record immuable
+    │   │   │   │   └── ProduitId.java             ← UUID wrapper
+    │   │   │   ├── events/
+    │   │   │   │   ├── ProduitCree.java            ← DomainEvent
+    │   │   │   │   ├── PrixModifie.java            ← DomainEvent
+    │   │   │   │   └── ProduitDesactive.java       ← DomainEvent
+    │   │   │   ├── services/
+    │   │   │   │   └── TarifCalculationService.java
+    │   │   │   └── repositories/
+    │   │   │       ├── ProduitRepository.java      ← interface (port)
+    │   │   │       └── CategorieRepository.java    ← interface (port)
+    │   │   │
+    │   │   ├── application/
+    │   │   │   ├── commands/
+    │   │   │   │   ├── CreerProduitCommand.java
+    │   │   │   │   ├── ModifierPrixCommand.java
+    │   │   │   │   └── DesactiverProduitCommand.java
+    │   │   │   ├── queries/
+    │   │   │   │   ├── RechercherProduitsQuery.java
+    │   │   │   │   └── GetProduitByReferenceQuery.java
+    │   │   │   └── handlers/
+    │   │   │       ├── CreerProduitHandler.java    ← @Service @Transactional
+    │   │   │       ├── ModifierPrixHandler.java
+    │   │   │       └── ProduitQueryHandler.java
+    │   │   │
+    │   │   ├── infrastructure/
+    │   │   │   ├── persistence/
+    │   │   │   │   ├── entity/
+    │   │   │   │   │   └── ProduitEntity.java      ← @Data Lombok
+    │   │   │   │   └── mapper/
+    │   │   │   │       ├── ProduitMapper.java      ← @Mapper MyBatis
+    │   │   │   │       └── CategorieMapper.java    ← @Mapper MyBatis
+    │   │   │   ├── repositories/
+    │   │   │   │   └── ProduitRepositoryImpl.java  ← implémente le port domain
+    │   │   │   └── messaging/
+    │   │   │       ├── producer/
+    │   │   │       │   └── CatalogueEventProducer.java
+    │   │   │       └── outbox/
+    │   │   │           └── OutboxRelayJob.java     ← @Scheduled polling
+    │   │   │
+    │   │   └── interfaces/
+    │   │       └── rest/
+    │   │           ├── controller/
+    │   │           │   ├── ProduitController.java  ← @RestController
+    │   │           │   └── CategorieController.java
+    │   │           └── dto/
+    │   │               ├── ProduitResponse.java
+    │   │               ├── ProduitRequest.java
+    │   │               └── ProduitMapper.java      ← MapStruct
+    │   │
+    │   └── resources/
+    │       ├── application.yml
+    │       ├── application-docker.yml
+    │       ├── db/migration/
+    │       │   └── V1__init_catalogue.sql          ← Flyway (copie de init.sql)
+    │       └── mapper/
+    │           ├── ProduitMapper.xml               ← SQL MyBatis
+    │           └── CategorieMapper.xml
+    │
+    └── test/
+        └── java/com/gestion/catalogue/
+            ├── domain/
+            │   └── ProduitTest.java                ← tests unitaires domaine
+            ├── application/
+            │   └── CreerProduitHandlerTest.java
+            └── infrastructure/
+                └── ProduitRepositoryIT.java        ← @Testcontainers
+============================================================

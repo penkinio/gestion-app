@@ -1,0 +1,16 @@
+com/gestion/sharedkernel/domain/entities/TvaRef.class
+com/gestion/sharedkernel/domain/valueobjects/Periode.class
+com/gestion/sharedkernel/infrastructure/persistence/entity/UtilisateurEntity.class
+com/gestion/sharedkernel/domain/valueobjects/Email.class
+com/gestion/sharedkernel/interfaces/rest/controller/TvaController.class
+com/gestion/sharedkernel/domain/valueobjects/Argent.class
+com/gestion/sharedkernel/infrastructure/persistence/mapper/UtilisateurMapper.class
+com/gestion/sharedkernel/domain/valueobjects/Adresse.class
+com/gestion/sharedkernel/interfaces/rest/controller/UtilisateurController.class
+com/gestion/sharedkernel/infrastructure/persistence/entity/TvaEntity.class
+com/gestion/sharedkernel/application/handlers/UtilisateurQueryHandler.class
+com/gestion/sharedkernel/domain/valueobjects/TauxTVA.class
+com/gestion/sharedkernel/infrastructure/persistence/mapper/TvaMapper.class
+com/gestion/sharedkernel/domain/aggregates/Utilisateur.class
+com/gestion/sharedkernel/domain/aggregates/Utilisateur$Role.class
+com/gestion/sharedkernel/SharedKernelApplication.class
