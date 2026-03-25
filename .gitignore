@@ -1,2 +1,8 @@
 .DS_Store
 .idea
+abonnement/service/target
+approvisionnement/service/target
+catalogue/service/target
+inventaire/service/target
+shared-kernel/service/target
+ventes/service/target
