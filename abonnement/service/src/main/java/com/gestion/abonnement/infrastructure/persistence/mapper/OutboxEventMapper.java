@@ -5,12 +5,17 @@ import java.util.*;
 
 @Mapper
 public interface OutboxEventMapper {
-    @Insert("INSERT INTO abn.outbox_event(id,aggregate_type,aggregate_id,event_type,payload) VALUES(#{id},#{aggregateType},#{aggregateId},#{eventType},#{payload}::jsonb)")
+    @Insert("INSERT INTO abn.outbox_event(id,aggregate_type,aggregate_id,event_type,payload)" +
+            " VALUES(#{id typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}," +
+            "#{aggregateType}," +
+            "#{aggregateId typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}," +
+            "#{eventType},#{payload}::jsonb)")
     void insert(OutboxEventEntity e);
 
     @Select("SELECT * FROM abn.outbox_event WHERE published=false ORDER BY created_at LIMIT 100")
     List<OutboxEventEntity> findUnpublished();
 
-    @Update("UPDATE abn.outbox_event SET published=true,published_at=NOW() WHERE id=#{id}")
+    @Update("UPDATE abn.outbox_event SET published=true" +
+            ",published_at=NOW() WHERE id=#{id typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}")
     void markAsPublished(UUID id);
 }
