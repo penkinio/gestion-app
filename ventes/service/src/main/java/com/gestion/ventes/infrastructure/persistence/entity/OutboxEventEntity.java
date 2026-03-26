@@ -1,6 +1,7 @@
 package com.gestion.ventes.infrastructure.persistence.entity;
 import lombok.Data;
 import java.util.UUID;
+
 @Data
 public class OutboxEventEntity {
     private UUID id, aggregateId;

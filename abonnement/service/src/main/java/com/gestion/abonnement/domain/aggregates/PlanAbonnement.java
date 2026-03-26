@@ -2,6 +2,8 @@ package com.gestion.abonnement.domain.aggregates;
 import lombok.Getter;
 import java.math.BigDecimal;
 import java.util.UUID;
+
+
 @Getter
 public class PlanAbonnement {
     private UUID id;
@@ -26,5 +28,9 @@ public class PlanAbonnement {
             case BIENNAL -> prixMensuel.multiply(BigDecimal.valueOf(22));
         };
     }
-    public void desactiver() { this.actif = false; }
+
+
+    public void desactiver() {
+        this.actif = false;
+    }
 }

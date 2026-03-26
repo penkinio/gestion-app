@@ -2,6 +2,8 @@ package com.gestion.inventaire.application.commands;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import java.util.UUID;
+
+
 public record SortirStockCommand(
     @NotNull UUID produitId,
     @NotNull UUID emplacementId,

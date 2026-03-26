@@ -2,6 +2,8 @@ package com.gestion.approvisionnement.infrastructure.persistence.mapper;
 import com.gestion.approvisionnement.infrastructure.persistence.entity.*;
 import org.apache.ibatis.annotations.*;
 import java.util.*;
+
+
 @Mapper
 public interface CommandeAchatMapper {
     @Select("SELECT * FROM appro.commande_achat WHERE id = #{id}")

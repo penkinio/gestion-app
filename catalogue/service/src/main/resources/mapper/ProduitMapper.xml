@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.gestion.catalogue.infrastructure.persistence.mapper.ProduitMapper">
 
     <resultMap id="produitResultMap" type="com.gestion.catalogue.infrastructure.persistence.entity.ProduitEntity">
-        <id     property="id"           column="id"/>
+        <id     property="id"           column="id"
+                typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"/>
         <result property="reference"    column="reference"/>
         <result property="nom"          column="nom"/>
         <result property="description"  column="description"/>
-        <result property="categorieId"  column="categorie_id"/>
-        <result property="tvaId"        column="tva_id"/>
+        <result property="categorieId"  column="categorie_id"
+                typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"/>
+        <result property="tvaId"        column="tva_id"
+                typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"/>
         <result property="prixAchatHt"  column="prix_achat_ht"/>
         <result property="prixVenteHt"  column="prix_vente_ht"/>
         <result property="unite"        column="unite"/>
@@ -33,14 +35,15 @@
         FROM cat.produit p
         JOIN cat.categorie c ON c.id = p.categorie_id
         WHERE p.actif = true
-          AND (c.id = #{categorieId} OR c.parent_id = #{categorieId})
+          AND (c.id = #{categorieId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"}
+                   OR c.parent_id = #{categorieId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"})
         ORDER BY p.nom
         LIMIT #{limit} OFFSET #{offset}
     </select>
 
     <select id="countByCategorie" resultType="long">
         SELECT COUNT(*) FROM cat.produit
-        WHERE categorie_id = #{categorieId} AND actif = true
+        WHERE categorie_id = #{categorieId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"} AND actif = true
     </select>
 
 </mapper>

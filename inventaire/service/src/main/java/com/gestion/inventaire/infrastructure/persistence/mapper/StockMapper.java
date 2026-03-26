@@ -2,6 +2,7 @@ package com.gestion.inventaire.infrastructure.persistence.mapper;
 import com.gestion.inventaire.infrastructure.persistence.entity.StockEntity;
 import org.apache.ibatis.annotations.*;
 import java.util.*;
+
 @Mapper
 public interface StockMapper {
     @Select("SELECT * FROM inv.stock WHERE id = #{id}")
@@ -16,7 +17,8 @@ public interface StockMapper {
     List<StockEntity> findEnAlerte();
     @Select("SELECT s.* FROM inv.stock s WHERE s.quantite = 0")
     List<StockEntity> findEnRupture();
-    @Insert("INSERT INTO inv.stock(id,produit_id,emplacement_id,quantite,quantite_min,quantite_max,reservee) VALUES(#{id},#{produitId},#{emplacementId},#{quantite},#{quantiteMin},#{quantiteMax},#{reservee})")
+    @Insert("INSERT INTO inv.stock(id,produit_id,emplacement_id,quantite,quantite_min,quantite_max,reservee) " +
+            "VALUES(#{id},#{produitId},#{emplacementId},#{quantite},#{quantiteMin},#{quantiteMax},#{reservee})")
     void insert(StockEntity e);
     @Update("UPDATE inv.stock SET quantite=#{quantite},reservee=#{reservee},updated_at=NOW() WHERE id=#{id}")
     void update(StockEntity e);

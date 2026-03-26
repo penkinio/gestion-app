@@ -8,17 +8,23 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.math.BigDecimal;
 import java.util.UUID;
-@RestController @RequestMapping("/api/v1/factures")
-@RequiredArgsConstructor @Tag(name = "Ventes - Facturation")
+
+@RestController
+@RequestMapping("/api/v1/factures")
+@RequiredArgsConstructor
+@Tag(name = "Ventes - Facturation")
 public class FactureController {
     private final FactureHandler handler;
     private final FactureMapper mapper;
+
     @GetMapping("/en-retard") @Operation(summary = "Factures en retard de paiement")
     public ResponseEntity<?> getEnRetard() { return ResponseEntity.ok(mapper.findEnRetard()); }
+
     @GetMapping("/{id}") @Operation(summary = "Obtenir une facture")
     public ResponseEntity<?> getById(@PathVariable UUID id) {
         return mapper.findById(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
+
     @PostMapping("/{id}/paiements") @Operation(summary = "Enregistrer un paiement")
     public ResponseEntity<Void> enregistrerPaiement(@PathVariable UUID id,
             @RequestParam BigDecimal montant, @RequestParam String mode, @RequestParam String reference) {

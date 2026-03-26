@@ -11,13 +11,16 @@ public interface OutboxEventMapper {
 
     @Insert("""
         INSERT INTO cat.outbox_event (id, aggregate_type, aggregate_id, event_type, payload)
-        VALUES (#{id}, #{aggregateType}, #{aggregateId}, #{eventType}, #{payload}::jsonb)
+        VALUES (#{id typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"}, #{aggregateType}, 
+                #{aggregateId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"}, #{eventType}, 
+                #{payload}::jsonb)
         """)
     void insert(OutboxEventEntity event);
 
     @Select("SELECT * FROM cat.outbox_event WHERE published = false ORDER BY created_at LIMIT 100")
     List<OutboxEventEntity> findUnpublished();
 
-    @Update("UPDATE cat.outbox_event SET published = true, published_at = NOW() WHERE id = #{id}")
+    @Update("UPDATE cat.outbox_event SET published = true, published_at = NOW() " +
+            "WHERE id = #{id typeHandler=\"com.gestion.catalogue.application.handlers.UUIDTypeHandler\"}")
     void markAsPublished(UUID id);
 }

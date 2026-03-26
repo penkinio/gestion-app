@@ -2,6 +2,7 @@ package com.gestion.sharedkernel.infrastructure.persistence.mapper;
 import com.gestion.sharedkernel.infrastructure.persistence.entity.TvaEntity;
 import org.apache.ibatis.annotations.*;
 import java.util.*;
+
 @Mapper
 public interface TvaMapper {
     @Select("SELECT * FROM sk.tva WHERE id = #{id} AND actif = true")

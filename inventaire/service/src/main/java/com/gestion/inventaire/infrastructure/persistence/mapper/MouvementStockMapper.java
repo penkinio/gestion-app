@@ -2,6 +2,7 @@ package com.gestion.inventaire.infrastructure.persistence.mapper;
 import com.gestion.inventaire.infrastructure.persistence.entity.MouvementStockEntity;
 import org.apache.ibatis.annotations.*;
 import java.util.*;
+
 @Mapper
 public interface MouvementStockMapper {
     @Select("SELECT * FROM inv.mouvement_stock WHERE produit_id = #{produitId} ORDER BY date_mouvement DESC LIMIT #{limit}")

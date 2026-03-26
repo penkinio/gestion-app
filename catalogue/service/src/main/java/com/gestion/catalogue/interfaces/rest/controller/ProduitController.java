@@ -1,7 +1,6 @@
 package com.gestion.catalogue.interfaces.rest.controller;
 
 import com.gestion.catalogue.application.commands.CreerProduitCommand;
-import com.gestion.catalogue.application.commands.ModifierPrixCommand;
 import com.gestion.catalogue.application.handlers.CreerProduitHandler;
 import com.gestion.catalogue.domain.repositories.ProduitRepository;
 import com.gestion.catalogue.domain.valueobjects.Reference;

@@ -8,10 +8,15 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Map;
-@Component @RequiredArgsConstructor @Slf4j
+
+
+@Component
+@RequiredArgsConstructor
+@Slf4j
 public class CatalogueACL {
     private final ProduitRefMapper produitRefMapper;
     private final ObjectMapper objectMapper;
+
     @KafkaListener(topics = "catalogue-produit-cree-v1", groupId = "inventaire-acl")
     public void onProduitCree(ConsumerRecord<String, String> record) {
         try {

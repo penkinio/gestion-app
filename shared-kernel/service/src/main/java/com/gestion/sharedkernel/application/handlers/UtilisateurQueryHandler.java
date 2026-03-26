@@ -4,7 +4,10 @@ import com.gestion.sharedkernel.infrastructure.persistence.mapper.UtilisateurMap
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.*;
-@Service @RequiredArgsConstructor
+
+
+@Service
+@RequiredArgsConstructor
 public class UtilisateurQueryHandler {
     private final UtilisateurMapper mapper;
     public Optional<UtilisateurEntity> findById(UUID id) { return mapper.findById(id); }

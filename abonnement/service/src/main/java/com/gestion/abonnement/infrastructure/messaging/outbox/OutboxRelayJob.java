@@ -4,10 +4,14 @@ import com.gestion.abonnement.infrastructure.persistence.mapper.OutboxEventMappe
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-@Component @RequiredArgsConstructor
+
+
+@Component
+@RequiredArgsConstructor
 public class OutboxRelayJob {
     private final OutboxEventMapper mapper;
     private final AbonnementEventProducer producer;
+
     @Scheduled(fixedDelay = 1000)
     public void relay() { mapper.findUnpublished().forEach(producer::relayerVersKafka); }
 }

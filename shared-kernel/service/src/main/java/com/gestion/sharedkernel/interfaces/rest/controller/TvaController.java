@@ -4,8 +4,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-@RestController @RequestMapping("/api/v1/tva")
-@RequiredArgsConstructor @Tag(name = "Shared Kernel - TVA")
+
+@RestController
+@RequestMapping("/api/v1/tva")
+@RequiredArgsConstructor
+@Tag(name = "Shared Kernel - TVA")
 public class TvaController {
     private final TvaMapper mapper;
     @GetMapping public ResponseEntity<?> getAll() { return ResponseEntity.ok(mapper.findAll()); }

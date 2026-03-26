@@ -10,7 +10,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
-@Service @RequiredArgsConstructor @Slf4j
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
 public class FactureHandler {
     private final FactureMapper factureMapper;
     private final CommandeClientMapper commandeMapper;

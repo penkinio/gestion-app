@@ -3,6 +3,7 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.UUID;
+
 @Data
 public class StockEntity {
     private UUID id;

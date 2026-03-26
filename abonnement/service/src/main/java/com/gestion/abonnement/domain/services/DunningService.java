@@ -10,7 +10,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.UUID;
-@Service @RequiredArgsConstructor @Slf4j
+
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
 public class DunningService {
     private final AbonnementMapper mapper;
     private final AbonnementEventProducer eventProducer;

@@ -2,6 +2,7 @@ package com.gestion.ventes.domain.aggregates;
 import lombok.Getter;
 import java.math.BigDecimal;
 import java.util.UUID;
+
 @Getter
 public class Client {
     public enum TypeClient { PARTICULIER, PROFESSIONNEL, ASSOCIATION, ADMINISTRATION }

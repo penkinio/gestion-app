@@ -2,6 +2,7 @@ package com.gestion.ventes.infrastructure.persistence.mapper;
 import com.gestion.ventes.infrastructure.persistence.entity.*;
 import org.apache.ibatis.annotations.*;
 import java.util.*;
+
 @Mapper
 public interface CommandeClientMapper {
     @Select("SELECT * FROM ven.commande_client WHERE id = #{id}")

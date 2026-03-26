@@ -2,6 +2,8 @@ package com.gestion.approvisionnement.infrastructure.persistence.mapper;
 import com.gestion.approvisionnement.infrastructure.persistence.entity.OutboxEventEntity;
 import org.apache.ibatis.annotations.*;
 import java.util.*;
+
+
 @Mapper
 public interface OutboxEventMapper {
     @Insert("INSERT INTO appro.outbox_event(id,aggregate_type,aggregate_id,event_type,payload) VALUES(#{id},#{aggregateType},#{aggregateId},#{eventType},#{payload}::jsonb)")

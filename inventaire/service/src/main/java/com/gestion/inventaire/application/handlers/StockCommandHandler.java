@@ -10,7 +10,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.UUID;
-@Service @RequiredArgsConstructor @Slf4j
+
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
 public class StockCommandHandler {
     private final StockMapper stockMapper;
     private final MouvementStockMapper mouvementMapper;
@@ -26,6 +30,7 @@ public class StockCommandHandler {
         enregistrerMouvement(cmd.produitId(), null, cmd.emplacementId(), cmd.quantite(), cmd.unite(), "ENTREE", cmd.referenceDoc(), cmd.origineService());
         stock.getAndClearEvents().forEach(eventProducer::publierDansOutbox);
     }
+
 
     @Transactional
     public void sortir(SortirStockCommand cmd) {
@@ -48,6 +53,7 @@ public class StockCommandHandler {
         mouvementMapper.insert(m);
     }
 
+
     private Stock toAggregate(StockEntity e) {
         return Stock.reconstituer(e.getId(), e.getProduitId(), e.getEmplacementId(),
             Quantite.of(e.getQuantite(), e.getUnite()),
@@ -55,6 +61,7 @@ public class StockCommandHandler {
             e.getQuantiteMax() != null ? Quantite.of(e.getQuantiteMax(), e.getUnite()) : null,
             Quantite.of(e.getReservee(), e.getUnite()));
     }
+
 
     private StockEntity toEntity(Stock s, StockEntity orig) {
         orig.setQuantite(s.getQuantite().valeur());

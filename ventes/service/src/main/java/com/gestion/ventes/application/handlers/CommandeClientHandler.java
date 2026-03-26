@@ -10,7 +10,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
-@Service @RequiredArgsConstructor @Slf4j
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
 public class CommandeClientHandler {
     private final CommandeClientMapper commandeMapper;
     private final VentesEventProducer eventProducer;

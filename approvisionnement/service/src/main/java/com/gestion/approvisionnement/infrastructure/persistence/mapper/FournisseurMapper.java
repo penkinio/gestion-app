@@ -2,6 +2,8 @@ package com.gestion.approvisionnement.infrastructure.persistence.mapper;
 import com.gestion.approvisionnement.infrastructure.persistence.entity.FournisseurEntity;
 import org.apache.ibatis.annotations.*;
 import java.util.*;
+
+
 @Mapper
 public interface FournisseurMapper {
     @Select("SELECT * FROM appro.fournisseur WHERE id = #{id}")

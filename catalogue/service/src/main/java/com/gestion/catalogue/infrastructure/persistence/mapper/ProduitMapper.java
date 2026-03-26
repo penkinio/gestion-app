@@ -10,7 +10,8 @@ import java.util.UUID;
 @Mapper
 public interface ProduitMapper {
 
-    @Select("SELECT * FROM cat.produit WHERE id = #{id} AND actif = true")
+    @Select("SELECT * FROM cat.produit WHERE id = " +
+            "#{id typeHandler=\"com.gestion.catalogue.application.handlers.UUIDTypeHandler\"} AND actif = true")
     @ResultMap("produitResultMap")
     Optional<ProduitEntity> findById(UUID id);
 
@@ -20,7 +21,8 @@ public interface ProduitMapper {
 
     @Select("""
         SELECT * FROM cat.produit
-        WHERE categorie_id = #{categorieId} AND actif = true
+        WHERE categorie_id = #{categorieId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"} 
+          AND actif = true
         ORDER BY nom
         """)
     @ResultMap("produitResultMap")
@@ -41,7 +43,9 @@ public interface ProduitMapper {
         INSERT INTO cat.produit
             (id, reference, nom, categorie_id, tva_id, prix_achat_ht, prix_vente_ht, unite, actif, version)
         VALUES
-            (#{id}, #{reference}, #{nom}, #{categorieId}, #{tvaId},
+            (#{id typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"}, #{reference}, #{nom}, 
+             #{categorieId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"}, 
+             #{tvaId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"},
              #{prixAchatHt}, #{prixVenteHt}, #{unite}, #{actif}, #{version})
         """)
     void insert(ProduitEntity entity);
@@ -52,7 +56,8 @@ public interface ProduitMapper {
             actif         = #{actif},
             version       = #{version},
             updated_at    = NOW()
-        WHERE id = #{id} AND version = #{version} - 1
+        WHERE id = #{id typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"} 
+          AND version = #{version} - 1
         """)
     int update(ProduitEntity entity);
 }

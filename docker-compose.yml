@@ -209,7 +209,9 @@ services:
   #  MICROSERVICES SPRING BOOT
   # ----------------------------------------------------------
   svc-shared-kernel:
-    build: ./shared-kernel/service
+    build:
+      context: .
+      dockerfile: ./shared-kernel/service/Dockerfile
     container_name: svc-shared-kernel
     networks: [gestion-net]
     restart: unless-stopped
@@ -226,7 +228,9 @@ services:
       kafka:            { condition: service_healthy }
 
   svc-catalogue:
-    build: ./catalogue/service
+    build:
+      context: .
+      dockerfile: ./catalogue/service/Dockerfile
     container_name: svc-catalogue
     networks: [gestion-net]
     restart: unless-stopped
@@ -244,7 +248,9 @@ services:
       svc-shared-kernel: { condition: service_started }
 
   svc-inventaire:
-    build: ./inventaire/service
+    build:
+      context: .
+      dockerfile: ./inventaire/service/Dockerfile
     container_name: svc-inventaire
     networks: [gestion-net]
     restart: unless-stopped
@@ -261,7 +267,9 @@ services:
       kafka:         { condition: service_healthy }
 
   svc-approvisionnement:
-    build: ./approvisionnement/service
+    build:
+      context: .
+      dockerfile: ./approvisionnement/service/Dockerfile
     container_name: svc-approvisionnement
     networks: [gestion-net]
     restart: unless-stopped
@@ -278,7 +286,9 @@ services:
       kafka:                 { condition: service_healthy }
 
   svc-ventes:
-    build: ./ventes/service
+    build:
+      context: .
+      dockerfile: ./ventes/service/Dockerfile
     container_name: svc-ventes
     networks: [gestion-net]
     restart: unless-stopped
@@ -295,7 +305,9 @@ services:
       kafka:     { condition: service_healthy }
 
   svc-abonnement:
-    build: ./abonnement/service
+    build:
+      context: .
+      dockerfile: ./abonnement/service/Dockerfile
     container_name: svc-abonnement
     networks: [gestion-net]
     restart: unless-stopped

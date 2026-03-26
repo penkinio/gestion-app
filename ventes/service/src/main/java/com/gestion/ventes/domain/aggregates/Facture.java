@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.*;
+
 @Getter
 public class Facture {
     public enum Statut { BROUILLON, EMISE, PARTIELLEMENT_PAYEE, PAYEE, EN_RETARD, ANNULEE }
@@ -28,6 +29,7 @@ public class Facture {
         f.events.add(new FactureEmise(f.id, clientId, numero, ttc, f.dateEcheance, Instant.now()));
         return f;
     }
+
     public static Facture reconstituer(UUID id, String numero, UUID clientId, UUID commandeId,
             LocalDate emission, LocalDate echeance, BigDecimal ht, BigDecimal tva, BigDecimal ttc,
             String statut, BigDecimal paye) {
@@ -35,12 +37,14 @@ public class Facture {
         f.montantPaye = paye;
         return f;
     }
+
     private Facture(UUID id, String num, UUID cid, UUID cmdId, LocalDate em, LocalDate ec,
                     BigDecimal ht, BigDecimal tva, BigDecimal ttc, Statut s) {
         this.id=id; this.numero=num; this.clientId=cid; this.commandeClientId=cmdId;
         this.dateEmission=em; this.dateEcheance=ec; this.montantHT=ht;
         this.montantTVA=tva; this.montantTTC=ttc; this.statut=s;
     }
+
     public void enregistrerPaiement(BigDecimal montant, String mode) {
         if (statut == Statut.PAYEE || statut == Statut.ANNULEE)
             throw new IllegalStateException("Facture non payable en statut " + statut);
@@ -48,8 +52,15 @@ public class Facture {
         this.statut = montantPaye.compareTo(montantTTC) >= 0 ? Statut.PAYEE : Statut.PARTIELLEMENT_PAYEE;
         events.add(new PaiementRecu(id, clientId, montant, mode, Instant.now()));
     }
-    public BigDecimal montantRestant() { return montantTTC.subtract(montantPaye); }
-    public boolean estEnRetard() { return !statut.equals(Statut.PAYEE) && LocalDate.now().isAfter(dateEcheance); }
+
+    public BigDecimal montantRestant() {
+        return montantTTC.subtract(montantPaye);
+    }
+
+    public boolean estEnRetard() {
+        return !statut.equals(Statut.PAYEE) && LocalDate.now().isAfter(dateEcheance);
+    }
+
     public List<DomainEvent> getAndClearEvents() {
         var e = Collections.unmodifiableList(new ArrayList<>(events)); events.clear(); return e;
     }

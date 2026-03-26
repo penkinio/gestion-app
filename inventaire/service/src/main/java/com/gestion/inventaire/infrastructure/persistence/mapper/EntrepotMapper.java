@@ -2,6 +2,7 @@ package com.gestion.inventaire.infrastructure.persistence.mapper;
 import com.gestion.inventaire.infrastructure.persistence.entity.*;
 import org.apache.ibatis.annotations.*;
 import java.util.*;
+
 @Mapper
 public interface EntrepotMapper {
     @Select("SELECT * FROM inv.entrepot WHERE actif = true ORDER BY nom")

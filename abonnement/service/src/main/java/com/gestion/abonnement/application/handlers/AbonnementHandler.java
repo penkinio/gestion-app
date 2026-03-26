@@ -11,7 +11,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.concurrent.atomic.AtomicInteger;
-@Service @RequiredArgsConstructor @Slf4j
+
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
 public class AbonnementHandler {
     private final AbonnementMapper abonnementMapper;
     private final PlanAbonnementMapper planMapper;
