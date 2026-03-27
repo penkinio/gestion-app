@@ -3,78 +3,79 @@
 
 <mapper namespace="com.gestion.abonnement.infrastructure.persistence.mapper.AbonnementMapper">
 
-    <resultMap id="AbonnementResultMap" type="com.gestion.abonnement.infrastructure.persistence.entity.AbonnementEntity">
+    <resultMap id="AbonnementResultMap"
+               type="com.gestion.abonnement.infrastructure.persistence.entity.AbonnementEntity">
         <!--  Clé primaire uniquement -->
-        <id     property="id"                   column="id"
-                typeHandler="com.gestion.abonnement.application.handlers.UUIDTypeHandler"/>
+        <id property="id" column="id"
+            typeHandler="com.gestion.abonnement.application.handlers.UUIDTypeHandler"/>
         <!--  <result> pour les autres champs UUID -->
-        <result property="clientId"             column="client_id"
+        <result property="clientId" column="client_id"
                 typeHandler="com.gestion.abonnement.application.handlers.UUIDTypeHandler"/>
-        <result property="planId"               column="plan_id"
+        <result property="planId" column="plan_id"
                 typeHandler="com.gestion.abonnement.application.handlers.UUIDTypeHandler"/>
-        <result property="numero"               column="numero"/>
-        <result property="statut"               column="statut"/>
-        <result property="frequence"            column="frequence"/>
-        <result property="dateDebut"            column="date_debut"/>
-        <result property="dateFin"              column="date_fin"/>
+        <result property="numero" column="numero"/>
+        <result property="statut" column="statut"/>
+        <result property="frequence" column="frequence"/>
+        <result property="dateDebut" column="date_debut"/>
+        <result property="dateFin" column="date_fin"/>
         <result property="prochaineFacturation" column="prochaine_facturation"/>
-        <result property="montantPeriodicite"   column="montant_periodicite"/>
-        <result property="promoPct"             column="promo_pct"/>
-        <result property="renouvellementAuto"   column="renouvellement_auto"/>
+        <result property="montantPeriodicite" column="montant_periodicite"/>
+        <result property="promoPct" column="promo_pct"/>
+        <result property="renouvellementAuto" column="renouvellement_auto"/>
     </resultMap>
 
     <!-- SELECT par id -->
     <select id="findById" resultMap="AbonnementResultMap">
-        SELECT * FROM abn.abonnement
+        SELECT *
+        FROM abn.abonnement
         WHERE id = #{id, typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}
     </select>
 
     <!-- SELECT tous -->
     <select id="findAll" resultMap="AbonnementResultMap">
-        SELECT * FROM abn.abonnement
+        SELECT *
+        FROM abn.abonnement
     </select>
 
     <!-- INSERT -->
     <insert id="insert" parameterType="com.gestion.abonnement.infrastructure.persistence.entity.AbonnementEntity">
-        INSERT INTO abn.abonnement (
-            id, client_id, plan_id, numero, statut, frequence,
-            date_debut, date_fin, prochaine_facturation,
-            montant_periodicite, promo_pct, renouvellement_auto
-        ) VALUES (
-                     #{id,                   typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
-                     #{clientId,             typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
-                     #{planId,               typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
-                     #{numero},
-                     #{statut},
-                     #{frequence},
-                     #{dateDebut},
-                     #{dateFin},
-                     #{prochaineFacturation},
-                     #{montantPeriodicite},
-                     #{promoPct},
-                     #{renouvellementAuto}
-                 )
+        INSERT INTO abn.abonnement (id, client_id, plan_id, numero, statut, frequence,
+                                    date_debut, date_fin, prochaine_facturation,
+                                    montant_periodicite, promo_pct, renouvellement_auto)
+        VALUES (#{id,                   typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
+                #{clientId,             typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
+                #{planId,               typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
+                #{numero},
+                #{statut},
+                #{frequence},
+                #{dateDebut},
+                #{dateFin},
+                #{prochaineFacturation},
+                #{montantPeriodicite},
+                #{promoPct},
+                #{renouvellementAuto})
     </insert>
 
     <!-- UPDATE -->
     <update id="update" parameterType="com.gestion.abonnement.infrastructure.persistence.entity.AbonnementEntity">
-        UPDATE abn.abonnement SET
-                                  client_id              = #{clientId,             typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
-                                  plan_id                = #{planId,               typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
-                                  statut                 = #{statut},
-                                  frequence              = #{frequence},
-                                  date_debut             = #{dateDebut},
-                                  date_fin               = #{dateFin},
-                                  prochaine_facturation  = #{prochaineFacturation},
-                                  montant_periodicite    = #{montantPeriodicite},
-                                  promo_pct              = #{promoPct},
-                                  renouvellement_auto    = #{renouvellementAuto}
+        UPDATE abn.abonnement
+        SET client_id             = #{clientId,             typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
+            plan_id               = #{planId,               typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
+            statut                = #{statut},
+            frequence             = #{frequence},
+            date_debut            = #{dateDebut},
+            date_fin              = #{dateFin},
+            prochaine_facturation = #{prochaineFacturation},
+            montant_periodicite   = #{montantPeriodicite},
+            promo_pct             = #{promoPct},
+            renouvellement_auto   = #{renouvellementAuto}
         WHERE id = #{id, typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}
     </update>
 
     <!-- DELETE -->
     <delete id="deleteById">
-        DELETE FROM abn.abonnement
+        DELETE
+        FROM abn.abonnement
         WHERE id = #{id, typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}
     </delete>
 

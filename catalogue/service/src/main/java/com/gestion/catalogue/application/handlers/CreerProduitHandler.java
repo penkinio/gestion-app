@@ -33,8 +33,8 @@ public class CreerProduitHandler {
 
         var prix = Prix.of(cmd.prixVenteHT(), tauxTVA);
         var produit = Produit.creer(
-            cmd.reference(), cmd.nom(), prix,
-            cmd.categorieId(), cmd.tvaId(), cmd.unite()
+                cmd.reference(), cmd.nom(), prix,
+                cmd.categorieId(), cmd.tvaId(), cmd.unite()
         );
 
         var saved = produitRepository.sauvegarder(produit);

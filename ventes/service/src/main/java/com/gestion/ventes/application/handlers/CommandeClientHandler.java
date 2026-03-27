@@ -1,4 +1,5 @@
 package com.gestion.ventes.application.handlers;
+
 import com.gestion.ventes.application.commands.PasserCommandeCommand;
 import com.gestion.ventes.domain.aggregates.CommandeClient;
 import com.gestion.ventes.infrastructure.messaging.producer.VentesEventProducer;
@@ -8,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -27,17 +29,23 @@ public class CommandeClientHandler {
         commande.valider();
 
         var entity = new CommandeClientEntity();
-        entity.setId(commande.getId()); entity.setNumero(commande.getNumero());
-        entity.setClientId(commande.getClientId()); entity.setStatut(commande.getStatut().name());
+        entity.setId(commande.getId());
+        entity.setNumero(commande.getNumero());
+        entity.setClientId(commande.getClientId());
+        entity.setStatut(commande.getStatut().name());
         entity.setAdresseLivraison(commande.getAdresseLivraison());
         commandeMapper.insert(entity);
 
         commande.getLignes().forEach(l -> {
             var ligne = new LigneCommandeEntity();
-            ligne.setId(UUID.randomUUID()); ligne.setCommandeClientId(commande.getId());
-            ligne.setProduitId(l.getProduitId()); ligne.setNomProduit(l.getNomProduit());
-            ligne.setQuantite(l.getQuantite()); ligne.setPrixUnitaireHt(l.getPrixUnitaireHT());
-            ligne.setTauxTva(l.getTauxTVA()); ligne.setRemisePct(l.getRemisePct());
+            ligne.setId(UUID.randomUUID());
+            ligne.setCommandeClientId(commande.getId());
+            ligne.setProduitId(l.getProduitId());
+            ligne.setNomProduit(l.getNomProduit());
+            ligne.setQuantite(l.getQuantite());
+            ligne.setPrixUnitaireHt(l.getPrixUnitaireHT());
+            ligne.setTauxTva(l.getTauxTVA());
+            ligne.setRemisePct(l.getRemisePct());
             commandeMapper.insertLigne(ligne);
         });
 

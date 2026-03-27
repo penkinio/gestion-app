@@ -38,13 +38,13 @@ public class CatalogueEventProducer {
     public void relayerVersKafka(OutboxEventEntity event) {
         var topic = event.getEventType().replace(".", "-");
         kafkaTemplate.send(topic, event.getAggregateId().toString(), event.getPayload())
-            .whenComplete((result, ex) -> {
-                if (ex == null) {
-                    outboxMapper.markAsPublished(event.getId());
-                    log.debug("Event publie: {} -> {}", event.getEventType(), topic);
-                } else {
-                    log.error("Echec publication event: {}", event.getId(), ex);
-                }
-            });
+                .whenComplete((result, ex) -> {
+                    if (ex == null) {
+                        outboxMapper.markAsPublished(event.getId());
+                        log.debug("Event publie: {} -> {}", event.getEventType(), topic);
+                    } else {
+                        log.error("Echec publication event: {}", event.getId(), ex);
+                    }
+                });
     }
 }

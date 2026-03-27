@@ -1,4 +1,5 @@
 package com.gestion.approvisionnement.application.handlers;
+
 import com.gestion.approvisionnement.application.commands.CreerCommandeAchatCommand;
 import com.gestion.approvisionnement.domain.aggregates.CommandeAchat;
 import com.gestion.approvisionnement.infrastructure.messaging.producer.ApproEventProducer;
@@ -8,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -29,10 +31,13 @@ public class CommandeAchatHandler {
         mapper.insert(entity);
         cmd.lignes().forEach(l -> {
             var ligne = new LigneCommandeAchatEntity();
-            ligne.setId(UUID.randomUUID()); ligne.setCommandeAchatId(commande.getId());
-            ligne.setProduitId(l.produitId()); ligne.setQuantiteCommandee(l.quantite());
+            ligne.setId(UUID.randomUUID());
+            ligne.setCommandeAchatId(commande.getId());
+            ligne.setProduitId(l.produitId());
+            ligne.setQuantiteCommandee(l.quantite());
             ligne.setPrixUnitaireHt(l.prixUnitaireHt());
-            ligne.setQuantiteRecue(java.math.BigDecimal.ZERO); ligne.setStatutLigne("EN_ATTENTE");
+            ligne.setQuantiteRecue(java.math.BigDecimal.ZERO);
+            ligne.setStatutLigne("EN_ATTENTE");
             mapper.insertLigne(ligne);
         });
         log.info("Commande achat creee: {}", numero);
@@ -51,9 +56,12 @@ public class CommandeAchatHandler {
 
     private CommandeAchatEntity toEntity(CommandeAchat c) {
         var e = new CommandeAchatEntity();
-        e.setId(c.getId()); e.setNumero(c.getNumero());
-        e.setFournisseurId(c.getFournisseurId()); e.setStatut(c.getStatut().name());
-        e.setMontantHt(c.getMontantHT()); e.setMontantTtc(c.getMontantTTC());
+        e.setId(c.getId());
+        e.setNumero(c.getNumero());
+        e.setFournisseurId(c.getFournisseurId());
+        e.setStatut(c.getStatut().name());
+        e.setMontantHt(c.getMontantHT());
+        e.setMontantTtc(c.getMontantTTC());
         return e;
     }
 }

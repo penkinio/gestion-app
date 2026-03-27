@@ -1,4 +1,5 @@
 package com.gestion.approvisionnement.infrastructure.messaging.outbox;
+
 import com.gestion.approvisionnement.infrastructure.messaging.producer.ApproEventProducer;
 import com.gestion.approvisionnement.infrastructure.persistence.mapper.OutboxEventMapper;
 import lombok.RequiredArgsConstructor;

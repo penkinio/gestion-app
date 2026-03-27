@@ -55,10 +55,10 @@ public class ProduitRepositoryImpl implements ProduitRepository {
 
     private Produit toDomain(ProduitEntity e) {
         return Produit.reconstituer(
-            e.getId(), e.getReference(), e.getNom(),
-            Prix.of(e.getPrixVenteHt(), java.math.BigDecimal.valueOf(20)),
-            e.getCategorieId(), e.getTvaId(), e.getUnite(),
-            e.isActif(), e.getVersion()
+                e.getId(), e.getReference(), e.getNom(),
+                Prix.of(e.getPrixVenteHt(), java.math.BigDecimal.valueOf(20)),
+                e.getCategorieId(), e.getTvaId(), e.getUnite(),
+                e.isActif(), e.getVersion()
         );
     }
 

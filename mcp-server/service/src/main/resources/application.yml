@@ -1,0 +1,21 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: mcp-server
+
+# ===== OLLAMA =====
+ollama:
+  base-url: http://localhost:11434
+  thinking-model: deepseek-r1:8b    # ou qwen3:8b / deepseek-r1:14b
+
+# ===== SERVICES DDD =====
+mcp:
+  services:
+    abonnement-url:   http://localhost:8081
+    client-url:       http://localhost:8082
+    plan-url:         http://localhost:8083
+    paiement-url:     http://localhost:8084
+    facturation-url:  http://localhost:8085
+    notification-url: http://localhost:8086

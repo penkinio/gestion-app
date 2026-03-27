@@ -10,7 +10,7 @@
     <relativePath>../../pom.xml</relativePath>
   </parent>
   <artifactId>catalogue-service</artifactId>
-  <!--<n>Catalogue Service</n>-->
+  <name>Catalogue Service</name>
   <build>
     <plugins>
       <plugin>

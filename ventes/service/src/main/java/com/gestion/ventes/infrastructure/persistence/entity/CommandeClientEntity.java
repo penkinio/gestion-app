@@ -1,5 +1,7 @@
 package com.gestion.ventes.infrastructure.persistence.entity;
+
 import lombok.Data;
+
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.UUID;

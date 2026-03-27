@@ -1,4 +1,5 @@
 package com.gestion.approvisionnement.domain.valueobjects;
+
 import java.time.LocalDate;
 import java.util.Objects;
 
@@ -14,7 +15,8 @@ public record ConditionsPaiement(int delaiJours, String modalite) {
         return dateFacture.plusDays(delaiJours);
     }
 
-    @Override public String toString() {
+    @Override
+    public String toString() {
         return delaiJours + " jours - " + modalite;
     }
 }

@@ -1,7 +1,9 @@
 package com.gestion.inventaire.domain.aggregates;
+
 import com.gestion.inventaire.domain.events.*;
 import com.gestion.inventaire.domain.valueobjects.*;
 import lombok.Getter;
+
 import java.time.Instant;
 import java.util.*;
 
@@ -19,19 +21,24 @@ public class Stock {
 
     public static Stock creer(UUID produitId, UUID emplacementId, Quantite min, Quantite max) {
         var s = new Stock(UUID.randomUUID(), produitId, emplacementId,
-                          Quantite.of(java.math.BigDecimal.ZERO, min.unite()), min, max,
-                          Quantite.of(java.math.BigDecimal.ZERO, min.unite()));
+                Quantite.of(java.math.BigDecimal.ZERO, min.unite()), min, max,
+                Quantite.of(java.math.BigDecimal.ZERO, min.unite()));
         return s;
     }
 
     public static Stock reconstituer(UUID id, UUID produitId, UUID emplacementId,
-            Quantite qte, Quantite min, Quantite max, Quantite res) {
+                                     Quantite qte, Quantite min, Quantite max, Quantite res) {
         return new Stock(id, produitId, emplacementId, qte, min, max, res);
     }
 
     private Stock(UUID id, UUID pId, UUID eId, Quantite qte, Quantite min, Quantite max, Quantite res) {
-        this.id=id; this.produitId=pId; this.emplacementId=eId;
-        this.quantite=qte; this.quantiteMin=min; this.quantiteMax=max; this.reservee=res;
+        this.id = id;
+        this.produitId = pId;
+        this.emplacementId = eId;
+        this.quantite = qte;
+        this.quantiteMin = min;
+        this.quantiteMax = max;
+        this.reservee = res;
     }
 
     public void entrer(Quantite q, String refDoc) {
@@ -58,7 +65,7 @@ public class Stock {
 
     public NiveauStock getNiveauStock() {
         return NiveauStock.calculer(quantite.valeur(), quantiteMin.valeur(),
-                                    quantiteMax != null ? quantiteMax.valeur() : null);
+                quantiteMax != null ? quantiteMax.valeur() : null);
     }
 
     private void verifierNiveaux() {
@@ -69,6 +76,7 @@ public class Stock {
 
     public List<DomainEvent> getAndClearEvents() {
         var e = Collections.unmodifiableList(new ArrayList<>(events));
-        events.clear(); return e;
+        events.clear();
+        return e;
     }
 }

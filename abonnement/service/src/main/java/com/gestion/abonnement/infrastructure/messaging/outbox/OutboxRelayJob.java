@@ -1,4 +1,5 @@
 package com.gestion.abonnement.infrastructure.messaging.outbox;
+
 import com.gestion.abonnement.infrastructure.messaging.producer.AbonnementEventProducer;
 import com.gestion.abonnement.infrastructure.persistence.mapper.OutboxEventMapper;
 import lombok.RequiredArgsConstructor;
@@ -13,5 +14,7 @@ public class OutboxRelayJob {
     private final AbonnementEventProducer producer;
 
     @Scheduled(fixedDelay = 1000)
-    public void relay() { mapper.findUnpublished().forEach(producer::relayerVersKafka); }
+    public void relay() {
+        mapper.findUnpublished().forEach(producer::relayerVersKafka);
+    }
 }

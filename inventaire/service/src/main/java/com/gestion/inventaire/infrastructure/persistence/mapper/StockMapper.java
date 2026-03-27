@@ -1,6 +1,8 @@
 package com.gestion.inventaire.infrastructure.persistence.mapper;
+
 import com.gestion.inventaire.infrastructure.persistence.entity.StockEntity;
 import org.apache.ibatis.annotations.*;
+
 import java.util.*;
 
 @Mapper

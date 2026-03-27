@@ -1,4 +1,5 @@
 package com.gestion.ventes.application.handlers;
+
 import com.gestion.ventes.domain.aggregates.Facture;
 import com.gestion.ventes.infrastructure.messaging.producer.VentesEventProducer;
 import com.gestion.ventes.infrastructure.persistence.entity.*;
@@ -7,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -25,12 +27,16 @@ public class FactureHandler {
         var facture = Facture.emettre(clientId, commandeId, numero, ht, tva, ttc, 30);
 
         var entity = new FactureEntity();
-        entity.setId(facture.getId()); entity.setNumero(facture.getNumero());
+        entity.setId(facture.getId());
+        entity.setNumero(facture.getNumero());
         entity.setCommandeClientId(facture.getCommandeClientId());
         entity.setClientId(facture.getClientId());
-        entity.setDateEmission(facture.getDateEmission()); entity.setDateEcheance(facture.getDateEcheance());
-        entity.setMontantHt(facture.getMontantHT()); entity.setMontantTva(facture.getMontantTVA());
-        entity.setMontantTtc(facture.getMontantTTC()); entity.setStatut(facture.getStatut().name());
+        entity.setDateEmission(facture.getDateEmission());
+        entity.setDateEcheance(facture.getDateEcheance());
+        entity.setMontantHt(facture.getMontantHT());
+        entity.setMontantTva(facture.getMontantTVA());
+        entity.setMontantTtc(facture.getMontantTTC());
+        entity.setStatut(facture.getStatut().name());
         factureMapper.insert(entity);
 
         facture.getAndClearEvents().forEach(eventProducer::publierDansOutbox);
@@ -51,9 +57,12 @@ public class FactureHandler {
         factureMapper.updateStatut(entity);
 
         var paiementEntity = new PaiementEntity();
-        paiementEntity.setId(UUID.randomUUID()); paiementEntity.setFactureId(factureId);
-        paiementEntity.setDatePaiement(LocalDate.now()); paiementEntity.setMontant(montant);
-        paiementEntity.setModePaiement(mode); paiementEntity.setReference(ref);
+        paiementEntity.setId(UUID.randomUUID());
+        paiementEntity.setFactureId(factureId);
+        paiementEntity.setDatePaiement(LocalDate.now());
+        paiementEntity.setMontant(montant);
+        paiementEntity.setModePaiement(mode);
+        paiementEntity.setReference(ref);
         factureMapper.insertPaiement(paiementEntity);
 
         facture.getAndClearEvents().forEach(eventProducer::publierDansOutbox);

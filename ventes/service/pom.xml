@@ -10,7 +10,7 @@
     <relativePath>../../pom.xml</relativePath>
   </parent>
   <artifactId>ventes-service</artifactId>
- <!-- <n>Ventes Service</n>-->
+ <name>Ventes Service</name>
   <build>
     <plugins>
       <plugin>

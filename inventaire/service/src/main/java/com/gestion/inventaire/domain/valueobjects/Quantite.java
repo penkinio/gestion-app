@@ -1,11 +1,13 @@
 package com.gestion.inventaire.domain.valueobjects;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
 public record Quantite(BigDecimal valeur, String unite) {
     public static Quantite of(BigDecimal v, String u) {
-        Objects.requireNonNull(v); Objects.requireNonNull(u);
+        Objects.requireNonNull(v);
+        Objects.requireNonNull(u);
         if (v.compareTo(BigDecimal.ZERO) < 0) throw new IllegalArgumentException("Quantite negative");
         return new Quantite(v.setScale(3, RoundingMode.HALF_UP), u);
     }

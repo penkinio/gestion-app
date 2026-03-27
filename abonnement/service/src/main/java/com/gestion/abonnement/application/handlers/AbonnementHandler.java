@@ -1,4 +1,5 @@
 package com.gestion.abonnement.application.handlers;
+
 import com.gestion.abonnement.application.commands.SouscrireCommand;
 import com.gestion.abonnement.domain.aggregates.Abonnement;
 import com.gestion.abonnement.domain.valueobjects.FrequenceFacturation;
@@ -9,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.math.BigDecimal;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -26,18 +28,21 @@ public class AbonnementHandler {
         var plan = planMapper.findById(cmd.planId()).orElseThrow(() -> new IllegalArgumentException("Plan introuvable"));
         var freq = FrequenceFacturation.valueOf(cmd.frequence().toUpperCase());
         var montant = BigDecimal.valueOf(
-            freq == FrequenceFacturation.MENSUEL ? plan.getPrixMensuel().doubleValue()
-          : freq == FrequenceFacturation.ANNUEL && plan.getPrixAnnuel() != null ? plan.getPrixAnnuel().doubleValue()
-          : plan.getPrixMensuel().multiply(BigDecimal.valueOf(12)).doubleValue()
+                freq == FrequenceFacturation.MENSUEL ? plan.getPrixMensuel().doubleValue()
+                        : freq == FrequenceFacturation.ANNUEL && plan.getPrixAnnuel() != null ? plan.getPrixAnnuel().doubleValue()
+                          : plan.getPrixMensuel().multiply(BigDecimal.valueOf(12)).doubleValue()
         );
         var count = new AtomicInteger(abonnementMapper.findByStatut("ACTIF").size() + 1);
         var numero = "ABN-" + java.time.Year.now() + "-" + String.format("%04d", count.get());
         var abn = Abonnement.souscrire(numero, cmd.clientId(), cmd.planId(), freq, montant, cmd.promoPct(), cmd.trial());
 
         var entity = new AbonnementEntity();
-        entity.setId(abn.getId()); entity.setNumero(abn.getNumero());
-        entity.setClientId(abn.getClientId()); entity.setPlanId(abn.getPlanId());
-        entity.setStatut(abn.getStatut().name()); entity.setFrequence(abn.getFrequence().name());
+        entity.setId(abn.getId());
+        entity.setNumero(abn.getNumero());
+        entity.setClientId(abn.getClientId());
+        entity.setPlanId(abn.getPlanId());
+        entity.setStatut(abn.getStatut().name());
+        entity.setFrequence(abn.getFrequence().name());
         entity.setDateDebut(abn.getPeriode().debut());
         entity.setProchaineFacturation(abn.getProchainRenouvellement());
         entity.setMontantPeriodicite(abn.getMontantPeriodicite());

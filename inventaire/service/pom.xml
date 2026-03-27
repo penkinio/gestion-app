@@ -10,7 +10,7 @@
     <relativePath>../../pom.xml</relativePath>
   </parent>
   <artifactId>inventaire-service</artifactId>
-  <!--<n>Inventaire Service</n>-->
+  <name>Inventaire Service</name>
   <build>
     <plugins>
       <plugin>

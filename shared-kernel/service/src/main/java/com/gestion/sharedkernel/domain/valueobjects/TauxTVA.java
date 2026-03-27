@@ -1,7 +1,9 @@
 package com.gestion.sharedkernel.domain.valueobjects;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
+
 public record TauxTVA(BigDecimal taux) {
     public static TauxTVA of(BigDecimal t) {
         Objects.requireNonNull(t);

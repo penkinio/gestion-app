@@ -1,11 +1,13 @@
 package com.gestion.sharedkernel.domain.valueobjects;
+
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
 public record Periode(LocalDate debut, LocalDate fin) {
     public static Periode of(LocalDate d, LocalDate f) {
-        Objects.requireNonNull(d); Objects.requireNonNull(f);
+        Objects.requireNonNull(d);
+        Objects.requireNonNull(f);
         if (d.isAfter(f)) throw new IllegalArgumentException("Debut apres fin");
         return new Periode(d, f);
     }

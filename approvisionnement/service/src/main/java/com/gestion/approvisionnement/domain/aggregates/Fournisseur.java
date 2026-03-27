@@ -1,6 +1,8 @@
 package com.gestion.approvisionnement.domain.aggregates;
+
 import com.gestion.approvisionnement.domain.valueobjects.*;
 import lombok.Getter;
+
 import java.util.*;
 
 
@@ -16,16 +18,21 @@ public class Fournisseur {
 
     public static Fournisseur creer(String nom, String email, String siret, int delaiPaiement, String modalite) {
         return new Fournisseur(UUID.randomUUID(), nom, email, Siret.of(siret),
-                               ConditionsPaiement.of(delaiPaiement, modalite), true);
+                ConditionsPaiement.of(delaiPaiement, modalite), true);
     }
 
     public static Fournisseur reconstituer(UUID id, String nom, String email, String siret,
-                                            int delai, String modalite, boolean actif) {
+                                           int delai, String modalite, boolean actif) {
         return new Fournisseur(id, nom, email, Siret.of(siret), ConditionsPaiement.of(delai, modalite), actif);
     }
 
     private Fournisseur(UUID id, String nom, String email, Siret siret, ConditionsPaiement cp, boolean actif) {
-        this.id=id; this.nom=nom; this.email=email; this.siret=siret; this.conditions=cp; this.actif=actif;
+        this.id = id;
+        this.nom = nom;
+        this.email = email;
+        this.siret = siret;
+        this.conditions = cp;
+        this.actif = actif;
     }
 
     public void ajouterContact(String cnom, String cemail, String poste) {
@@ -36,5 +43,6 @@ public class Fournisseur {
         this.actif = false;
     }
 
-    public record ContactFournisseur(UUID id, String nom, String email, String poste, boolean principal) {}
+    public record ContactFournisseur(UUID id, String nom, String email, String poste, boolean principal) {
+    }
 }

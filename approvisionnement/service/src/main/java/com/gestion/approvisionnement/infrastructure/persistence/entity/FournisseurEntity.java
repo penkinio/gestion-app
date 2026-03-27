@@ -1,5 +1,7 @@
 package com.gestion.approvisionnement.infrastructure.persistence.entity;
+
 import lombok.Data;
+
 import java.math.BigDecimal;
 import java.util.UUID;
 

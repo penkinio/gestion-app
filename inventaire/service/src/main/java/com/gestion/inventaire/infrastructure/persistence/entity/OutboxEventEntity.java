@@ -1,5 +1,7 @@
 package com.gestion.inventaire.infrastructure.persistence.entity;
+
 import lombok.Data;
+
 import java.time.OffsetDateTime;
 import java.util.UUID;
 

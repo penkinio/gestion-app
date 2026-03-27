@@ -10,7 +10,7 @@
     <relativePath>../../pom.xml</relativePath>
   </parent>
   <artifactId>shared-kernel-service</artifactId>
-  <!--<n>Shared Kernel Service</n>-->
+  <name>Shared Kernel Service</name>
   <build>
     <plugins>
       <plugin>

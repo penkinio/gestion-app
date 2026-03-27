@@ -1,4 +1,5 @@
 package com.gestion.approvisionnement.domain.valueobjects;
+
 import java.util.Objects;
 
 public record Siret(String valeur) {

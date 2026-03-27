@@ -1,4 +1,5 @@
 package com.gestion.inventaire.infrastructure.acl;
+
 import com.gestion.inventaire.infrastructure.persistence.entity.ProduitRefEntity;
 import com.gestion.inventaire.infrastructure.persistence.mapper.ProduitRefMapper;
 import lombok.RequiredArgsConstructor;
@@ -7,6 +8,7 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.util.Map;
 
 
@@ -23,11 +25,13 @@ public class CatalogueACL {
             var payload = objectMapper.readValue(record.value(), Map.class);
             var ref = new ProduitRefEntity();
             ref.setId(java.util.UUID.fromString((String) payload.get("produitId")));
-            ref.setReference((String) ((Map)payload.get("reference")).get("valeur"));
+            ref.setReference((String) ((Map) payload.get("reference")).get("valeur"));
             ref.setNom("Produit " + ref.getReference());
             ref.setUnite("piece");
             produitRefMapper.upsert(ref);
             log.info("ACL Catalogue -> Inventaire: produit synced {}", ref.getId());
-        } catch (Exception e) { log.error("Erreur ACL CatalogueACL", e); }
+        } catch (Exception e) {
+            log.error("Erreur ACL CatalogueACL", e);
+        }
     }
 }

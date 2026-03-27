@@ -20,19 +20,19 @@ public interface ProduitMapper {
     Optional<ProduitEntity> findByReference(String reference);
 
     @Select("""
-        SELECT * FROM cat.produit
-        WHERE categorie_id = #{categorieId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"} 
-          AND actif = true
-        ORDER BY nom
-        """)
+            SELECT * FROM cat.produit
+            WHERE categorie_id = #{categorieId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"} 
+              AND actif = true
+            ORDER BY nom
+            """)
     @ResultMap("produitResultMap")
     List<ProduitEntity> findByCategorie(UUID categorieId);
 
     @Select("""
-        SELECT * FROM cat.produit
-        WHERE actif = true AND nom ILIKE '%' || #{nom} || '%'
-        ORDER BY nom LIMIT 50
-        """)
+            SELECT * FROM cat.produit
+            WHERE actif = true AND nom ILIKE '%' || #{nom} || '%'
+            ORDER BY nom LIMIT 50
+            """)
     @ResultMap("produitResultMap")
     List<ProduitEntity> searchByNom(String nom);
 
@@ -40,24 +40,24 @@ public interface ProduitMapper {
     boolean existsByReference(String reference);
 
     @Insert("""
-        INSERT INTO cat.produit
-            (id, reference, nom, categorie_id, tva_id, prix_achat_ht, prix_vente_ht, unite, actif, version)
-        VALUES
-            (#{id typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"}, #{reference}, #{nom}, 
-             #{categorieId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"}, 
-             #{tvaId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"},
-             #{prixAchatHt}, #{prixVenteHt}, #{unite}, #{actif}, #{version})
-        """)
+            INSERT INTO cat.produit
+                (id, reference, nom, categorie_id, tva_id, prix_achat_ht, prix_vente_ht, unite, actif, version)
+            VALUES
+                (#{id typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"}, #{reference}, #{nom}, 
+                 #{categorieId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"}, 
+                 #{tvaId typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"},
+                 #{prixAchatHt}, #{prixVenteHt}, #{unite}, #{actif}, #{version})
+            """)
     void insert(ProduitEntity entity);
 
     @Update("""
-        UPDATE cat.produit
-        SET prix_vente_ht = #{prixVenteHt},
-            actif         = #{actif},
-            version       = #{version},
-            updated_at    = NOW()
-        WHERE id = #{id typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"} 
-          AND version = #{version} - 1
-        """)
+            UPDATE cat.produit
+            SET prix_vente_ht = #{prixVenteHt},
+                actif         = #{actif},
+                version       = #{version},
+                updated_at    = NOW()
+            WHERE id = #{id typeHandler="com.gestion.catalogue.application.handlers.UUIDTypeHandler"} 
+              AND version = #{version} - 1
+            """)
     int update(ProduitEntity entity);
 }

@@ -1,6 +1,8 @@
 package com.gestion.sharedkernel.infrastructure.persistence.mapper;
+
 import com.gestion.sharedkernel.infrastructure.persistence.entity.UtilisateurEntity;
 import org.apache.ibatis.annotations.*;
+
 import java.util.*;
 
 @Mapper

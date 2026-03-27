@@ -1,10 +1,12 @@
 package com.gestion.inventaire.interfaces.rest.controller;
+
 import com.gestion.inventaire.infrastructure.persistence.mapper.EntrepotMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.UUID;
 
 @RestController
@@ -16,7 +18,9 @@ public class EntrepotController {
 
     @GetMapping
     @Operation(summary = "Lister tous les entrepots")
-    public ResponseEntity<?> getAll() { return ResponseEntity.ok(mapper.findAll()); }
+    public ResponseEntity<?> getAll() {
+        return ResponseEntity.ok(mapper.findAll());
+    }
 
     @GetMapping("/{id}/emplacements")
     @Operation(summary = "Emplacements d un entrepot")

@@ -6,3 +6,10 @@ catalogue/service/target
 inventaire/service/target
 shared-kernel/service/target
 ventes/service/target
+mcp-server/service/target
+mcp-server/service/.gitattributes
+mcp-server/service/HELP.md
+mcp-server/service/mvnw
+mcp-server/service/mvnw.cmd
+mcp-server/service/.gitignore
+mcp-server/service/.mvn

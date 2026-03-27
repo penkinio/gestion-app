@@ -1,4 +1,5 @@
 package com.gestion.abonnement.domain.services;
+
 import com.gestion.abonnement.domain.aggregates.Abonnement;
 import com.gestion.abonnement.infrastructure.messaging.producer.AbonnementEventProducer;
 import com.gestion.abonnement.infrastructure.persistence.entity.*;
@@ -8,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -32,16 +34,20 @@ public class DunningService {
                 entity.setNbEchecsPaiement(0);
                 mapper.update(entity);
                 var paiement = new PaiementAbonnementEntity();
-                paiement.setId(UUID.randomUUID()); paiement.setAbonnementId(entity.getId());
+                paiement.setId(UUID.randomUUID());
+                paiement.setAbonnementId(entity.getId());
                 paiement.setDatePaiement(LocalDate.now());
                 paiement.setDatePeriodeDebut(LocalDate.now());
                 paiement.setDatePeriodeFin(abn.getProchainRenouvellement());
                 paiement.setMontant(abn.calculerMontantNet());
-                paiement.setStatut("EN_ATTENTE"); paiement.setModePaiement("PRELEVEMENT");
+                paiement.setStatut("EN_ATTENTE");
+                paiement.setModePaiement("PRELEVEMENT");
                 paiement.setTentativeNum(1);
                 mapper.insertPaiement(paiement);
                 abn.getAndClearEvents().forEach(eventProducer::publierDansOutbox);
-            } catch (Exception e) { log.error("Erreur renouvellement {}", entity.getId(), e); }
+            } catch (Exception e) {
+                log.error("Erreur renouvellement {}", entity.getId(), e);
+            }
         });
     }
 

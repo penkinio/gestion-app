@@ -34,16 +34,16 @@ public class ProduitController {
     @Operation(summary = "Obtenir un produit par son ID")
     public ResponseEntity<?> getById(@PathVariable UUID id) {
         return produitRepository.trouverParId(new com.gestion.catalogue.domain.valueobjects.ProduitId(id))
-            .map(p -> ResponseEntity.ok().body(p))
-            .orElse(ResponseEntity.notFound().build());
+                .map(p -> ResponseEntity.ok().body(p))
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/reference/{reference}")
     @Operation(summary = "Obtenir un produit par sa reference")
     public ResponseEntity<?> getByReference(@PathVariable String reference) {
         return produitRepository.trouverParReference(Reference.of(reference))
-            .map(p -> ResponseEntity.ok().body(p))
-            .orElse(ResponseEntity.notFound().build());
+                .map(p -> ResponseEntity.ok().body(p))
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping

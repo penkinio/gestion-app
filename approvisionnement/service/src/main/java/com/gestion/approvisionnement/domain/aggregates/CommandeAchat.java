@@ -1,6 +1,8 @@
 package com.gestion.approvisionnement.domain.aggregates;
+
 import com.gestion.approvisionnement.domain.events.*;
 import lombok.Getter;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.*;
@@ -8,7 +10,8 @@ import java.util.*;
 
 @Getter
 public class CommandeAchat {
-    public enum Statut { BROUILLON, ENVOYEE, CONFIRMEE, PARTIELLEMENT_RECUE, RECUE, ANNULEE }
+    public enum Statut {BROUILLON, ENVOYEE, CONFIRMEE, PARTIELLEMENT_RECUE, RECUE, ANNULEE}
+
     private final UUID id;
     private final String numero;
     private final UUID fournisseurId;
@@ -27,7 +30,10 @@ public class CommandeAchat {
     }
 
     private CommandeAchat(UUID id, String numero, UUID fournisseurId, Statut statut) {
-        this.id=id; this.numero=numero; this.fournisseurId=fournisseurId; this.statut=statut;
+        this.id = id;
+        this.numero = numero;
+        this.fournisseurId = fournisseurId;
+        this.statut = statut;
     }
 
     public void ajouterLigne(UUID produitId, BigDecimal qte, BigDecimal prix) {
@@ -44,13 +50,13 @@ public class CommandeAchat {
 
     public void receptionner(List<ReceptionLigne> receptions) {
         receptions.forEach(r -> lignes.stream()
-            .filter(l -> l.produitId().equals(r.produitId()))
-            .findFirst().ifPresent(l -> l.receptionner(r.quantiteRecue())));
+                .filter(l -> l.produitId().equals(r.produitId()))
+                .findFirst().ifPresent(l -> l.receptionner(r.quantiteRecue())));
         var allSoldees = lignes.stream().allMatch(LigneCommande::estSoldee);
         this.statut = allSoldees ? Statut.RECUE : Statut.PARTIELLEMENT_RECUE;
         var produits = receptions.stream()
-            .map(r -> new LivraisonRecue.ProduitRecu(r.produitId(), r.emplacementId(), r.quantiteRecue(), r.unite()))
-            .toList();
+                .map(r -> new LivraisonRecue.ProduitRecu(r.produitId(), r.emplacementId(), r.quantiteRecue(), r.unite()))
+                .toList();
         events.add(new LivraisonRecue(id, fournisseurId, produits, Instant.now()));
     }
 
@@ -65,14 +71,23 @@ public class CommandeAchat {
     }
 
     public List<DomainEvent> getAndClearEvents() {
-        var e = Collections.unmodifiableList(new ArrayList<>(events)); events.clear(); return e;
+        var e = Collections.unmodifiableList(new ArrayList<>(events));
+        events.clear();
+        return e;
     }
 
     public record LigneCommande(UUID id, UUID produitId, BigDecimal quantiteCommandee, BigDecimal prixUnitaire) {
         private static BigDecimal quantiteRecue = BigDecimal.ZERO;
-        public void receptionner(BigDecimal q) { this.quantiteRecue = quantiteRecue.add(q); }
-        public boolean estSoldee() { return quantiteRecue.compareTo(quantiteCommandee) >= 0; }
+
+        public void receptionner(BigDecimal q) {
+            this.quantiteRecue = quantiteRecue.add(q);
+        }
+
+        public boolean estSoldee() {
+            return quantiteRecue.compareTo(quantiteCommandee) >= 0;
+        }
     }
 
-    public record ReceptionLigne(UUID produitId, UUID emplacementId, BigDecimal quantiteRecue, String unite) {}
+    public record ReceptionLigne(UUID produitId, UUID emplacementId, BigDecimal quantiteRecue, String unite) {
+    }
 }

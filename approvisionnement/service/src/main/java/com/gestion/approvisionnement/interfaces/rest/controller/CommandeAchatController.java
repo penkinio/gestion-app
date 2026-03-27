@@ -1,4 +1,5 @@
 package com.gestion.approvisionnement.interfaces.rest.controller;
+
 import com.gestion.approvisionnement.application.commands.CreerCommandeAchatCommand;
 import com.gestion.approvisionnement.application.handlers.CommandeAchatHandler;
 import com.gestion.approvisionnement.infrastructure.persistence.mapper.CommandeAchatMapper;
@@ -8,6 +9,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.net.URI;
 import java.util.UUID;
 
@@ -31,7 +33,8 @@ public class CommandeAchatController {
     @PostMapping("/{id}/envoyer")
     @Operation(summary = "Envoyer la commande au fournisseur")
     public ResponseEntity<Void> envoyer(@PathVariable UUID id) {
-        handler.envoyer(id); return ResponseEntity.ok().build();
+        handler.envoyer(id);
+        return ResponseEntity.ok().build();
     }
 
 

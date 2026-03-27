@@ -1,4 +1,5 @@
 package com.gestion.catalogue.domain.valueobjects;
+
 import java.util.Objects;
 import java.util.UUID;
 
@@ -11,7 +12,8 @@ public record ProduitId(UUID valeur) {
         return new ProduitId(UUID.randomUUID());
     }
 
-    @Override public String toString() {
+    @Override
+    public String toString() {
         return valeur.toString();
     }
 }

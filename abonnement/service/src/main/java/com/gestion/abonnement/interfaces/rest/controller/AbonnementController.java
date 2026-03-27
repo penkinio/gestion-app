@@ -1,4 +1,5 @@
 package com.gestion.abonnement.interfaces.rest.controller;
+
 import com.gestion.abonnement.application.commands.SouscrireCommand;
 import com.gestion.abonnement.application.handlers.AbonnementHandler;
 import com.gestion.abonnement.domain.services.MRRCalculationService;
@@ -9,6 +10,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.net.URI;
 import java.util.UUID;
 
@@ -32,7 +34,8 @@ public class AbonnementController {
     @DeleteMapping("/{id}")
     @Operation(summary = "Resilier un abonnement")
     public ResponseEntity<Void> resilier(@PathVariable UUID id, @RequestParam String motif) {
-        handler.resilier(id, motif); return ResponseEntity.ok().build();
+        handler.resilier(id, motif);
+        return ResponseEntity.ok().build();
     }
 
     @GetMapping("/client/{clientId}")
@@ -43,9 +46,13 @@ public class AbonnementController {
 
     @GetMapping("/actifs")
     @Operation(summary = "Tous les abonnements actifs")
-    public ResponseEntity<?> getActifs() { return ResponseEntity.ok(mapper.findByStatut("ACTIF")); }
+    public ResponseEntity<?> getActifs() {
+        return ResponseEntity.ok(mapper.findByStatut("ACTIF"));
+    }
 
     @GetMapping("/mrr")
     @Operation(summary = "MRR global")
-    public ResponseEntity<?> getMRR() { return ResponseEntity.ok(mrrService.calculerMRRGlobal()); }
+    public ResponseEntity<?> getMRR() {
+        return ResponseEntity.ok(mrrService.calculerMRRGlobal());
+    }
 }

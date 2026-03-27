@@ -33,8 +33,8 @@ public class Produit {
     public static Produit creer(String reference, String nom, Prix prix,
                                 UUID categorieId, Integer tvaId, String unite) {
         var p = new Produit(
-            new ProduitId(UUID.randomUUID()),
-            Reference.of(reference), nom, prix, categorieId, tvaId, unite, true, 0
+                new ProduitId(UUID.randomUUID()),
+                Reference.of(reference), nom, prix, categorieId, tvaId, unite, true, 0
         );
         p.domainEvents.add(new ProduitCree(p.id, p.reference, p.prix, Instant.now()));
         return p;
@@ -44,16 +44,22 @@ public class Produit {
                                        UUID categorieId, Integer tvaId, String unite,
                                        boolean actif, int version) {
         return new Produit(
-            new ProduitId(id), Reference.of(reference), nom, prix,
-            categorieId, tvaId, unite, actif, version
+                new ProduitId(id), Reference.of(reference), nom, prix,
+                categorieId, tvaId, unite, actif, version
         );
     }
 
     private Produit(ProduitId id, Reference reference, String nom, Prix prix,
                     UUID categorieId, Integer tvaId, String unite, boolean actif, int version) {
-        this.id = id; this.reference = reference; this.nom = nom; this.prix = prix;
-        this.categorieId = categorieId; this.tvaId = tvaId; this.unite = unite;
-        this.actif = actif; this.version = version;
+        this.id = id;
+        this.reference = reference;
+        this.nom = nom;
+        this.prix = prix;
+        this.categorieId = categorieId;
+        this.tvaId = tvaId;
+        this.unite = unite;
+        this.actif = actif;
+        this.version = version;
     }
 
     public void changerPrix(Prix nouveauPrix, String motif) {

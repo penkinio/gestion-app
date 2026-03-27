@@ -1,4 +1,5 @@
 package com.gestion.sharedkernel.domain.entities;
+
 import java.math.BigDecimal;
 
 public record TvaRef(Integer id, BigDecimal taux, String nom, boolean actif) {

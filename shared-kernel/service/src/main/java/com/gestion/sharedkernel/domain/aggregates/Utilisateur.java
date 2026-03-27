@@ -1,11 +1,14 @@
 package com.gestion.sharedkernel.domain.aggregates;
+
 import com.gestion.sharedkernel.domain.valueobjects.Email;
 import lombok.Getter;
+
 import java.util.UUID;
 
 @Getter
 public class Utilisateur {
-    public enum Role { ADMIN, GESTIONNAIRE_STOCK, COMMERCIAL, COMPTABLE, VENDEUR }
+    public enum Role {ADMIN, GESTIONNAIRE_STOCK, COMMERCIAL, COMPTABLE, VENDEUR}
+
     private final UUID id;
     private String nom, prenom;
     private Email email;
@@ -21,7 +24,12 @@ public class Utilisateur {
     }
 
     private Utilisateur(UUID id, String nom, String prenom, Email email, Role role, boolean actif) {
-        this.id=id; this.nom=nom; this.prenom=prenom; this.email=email; this.role=role; this.actif=actif;
+        this.id = id;
+        this.nom = nom;
+        this.prenom = prenom;
+        this.email = email;
+        this.role = role;
+        this.actif = actif;
     }
 
     public void changerRole(Role r) {
