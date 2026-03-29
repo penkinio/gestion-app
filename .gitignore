@@ -13,3 +13,8 @@ mcp-server/service/mvnw
 mcp-server/service/mvnw.cmd
 mcp-server/service/.gitignore
 mcp-server/service/.mvn
+mcp-client/service/.gitattributes
+mcp-client/service/.mvn
+mcp-client/service/HELP.md
+mcp-client/service/mvnw.cmd
+mcp-client/service/target

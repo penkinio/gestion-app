@@ -1,0 +1,45 @@
+server:
+  port: 8098
+
+spring:
+  application:
+    name: mcp-client
+
+  # ===== Ollama LLM =====
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: deepseek-r1:14b
+        options:
+          temperature: 0.7
+          num-predict: 4096
+
+    # ===== MCP Client → pointe vers mcp-server =====
+    mcp:
+      client:
+        enabled: true
+        name: gestion-mcp-client
+        version: 1.0.0
+        request-timeout: 60s          # timeout pour les tools longs
+        sse:
+          connections:
+            gestion-server:           # nom de la connexion
+              url: http://localhost:8090/sse
+
+    # Activer les tools MCP dans le ChatClient
+    chat:
+      client:
+        enabled: true
+  main:
+    allow-bean-definition-overriding: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration
+
+logging:
+  level:
+    com.gestion.mcp: DEBUG
+    org.springframework.ai: INFO

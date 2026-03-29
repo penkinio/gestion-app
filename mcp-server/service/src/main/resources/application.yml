@@ -1,0 +1,44 @@
+server:
+  port: 8099
+
+spring:
+  application:
+    name: mcp-server
+  ai:
+    mcp:
+      server:
+        name: mcp-server
+        version: 1.0.0
+        type: SYNC                          # SYNC ou ASYNC
+        sse-message-endpoint: /mcp/message  # endpoint SSE
+        capabilities:
+          tool:    true
+          prompt:  true
+          logging: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration
+
+# URLs des 6 microservices DDD
+mcp:
+  services:
+    abonnement-url:   http://localhost:8081
+    client-url:       http://localhost:8082
+    plan-url:         http://localhost:8083
+    paiement-url:     http://localhost:8084
+    facturation-url:  http://localhost:8085
+    notification-url: http://localhost:8086
+
+logging:
+  level:
+    com.gestion.mcp: DEBUG
+    org.springframework.ai: INFO
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
