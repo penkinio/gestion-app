@@ -10,7 +10,9 @@ spring:
         name: mcp-server
         version: 1.0.0
         type: SYNC                          # SYNC ou ASYNC
+        sse-endpoint: /sse
         sse-message-endpoint: /mcp/message  # endpoint SSE
+        request-timeout: 1000
         capabilities:
           tool:    true
           prompt:  true

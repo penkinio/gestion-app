@@ -17,4 +17,5 @@ mcp-client/service/.gitattributes
 mcp-client/service/.mvn
 mcp-client/service/HELP.md
 mcp-client/service/mvnw.cmd
+mcp-client/service/mvnw
 mcp-client/service/target
