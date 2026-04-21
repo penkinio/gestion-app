@@ -28,6 +28,7 @@ public class Abonnement {
     private boolean renouvellementAuto;
     private int nbEchecsPaiement;
     private static final int MAX_ECHECS = 3;
+    private static final BigDecimal CENT = BigDecimal.valueOf(100);
     private final List<DomainEvent> events = new ArrayList<>();
 
     public static Abonnement souscrire(String numero, UUID clientId, UUID planId,
@@ -69,12 +70,19 @@ public class Abonnement {
 
 
     public BigDecimal calculerMontantNet() {
-        return montantPeriodicite.multiply(BigDecimal.ONE.subtract(promoPct.divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP)));
+        return montantPeriodicite.multiply(BigDecimal.ONE.subtract(promoPct.divide(CENT, 4, RoundingMode.HALF_UP)));
+    }
+
+    /** Calculate MRR directly from entity fields without full domain-object reconstitution. */
+    public static BigDecimal calculerMRR(BigDecimal montantPeriodicite, BigDecimal promoPct,
+                                         FrequenceFacturation frequence) {
+        BigDecimal net = montantPeriodicite.multiply(BigDecimal.ONE.subtract(promoPct.divide(CENT, 4, RoundingMode.HALF_UP)));
+        return net.multiply(frequence.facteurMRR()).setScale(2, RoundingMode.HALF_UP);
     }
 
 
     public BigDecimal calculerMRR() {
-        return calculerMontantNet().multiply(frequence.facteurMRR());
+        return calculerMontantNet().multiply(frequence.facteurMRR()).setScale(2, RoundingMode.HALF_UP);
     }
 
 

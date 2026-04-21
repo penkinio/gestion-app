@@ -27,7 +27,7 @@ spring:
 
 mybatis:
   type-aliases-package: com.gestion.abonnement.infrastructure.persistence.entity
-  type-handlers-package: com.gestion.abonnement.handler.UUIDTypeHandler
+  type-handlers-package: com.gestion.abonnement.application.handlers
   mapper-locations: classpath:mapper/*.xml
   configuration:
     map-underscore-to-camel-case: true
