@@ -18,21 +18,21 @@ public class Client {
     private boolean actif;
 
     public static Client creer(String nom, String email, String tel, TypeClient type, BigDecimal remise) {
-        var c = new Client();
-        c.id2 = UUID.randomUUID();
-        c.nom = nom;
-        c.email = email;
-        c.telephone = tel;
-        c.typeClient = type;
-        c.remisePct = remise;
-        c.actif = true;
-        return c;
+        return new Client(UUID.randomUUID(), nom, email, tel, type, remise);
     }
 
-    private UUID id2;
+    private Client(UUID id, String nom, String email, String tel, TypeClient type, BigDecimal remise) {
+        this.id = id;
+        this.nom = nom;
+        this.email = email;
+        this.telephone = tel;
+        this.typeClient = type;
+        this.remisePct = remise;
+        this.actif = true;
+    }
 
     private Client() {
-        this.id = id2;
+        this.id = null;
     }
 
     public boolean peutCommander(BigDecimal montant) {

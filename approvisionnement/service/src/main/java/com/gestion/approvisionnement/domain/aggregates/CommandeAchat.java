@@ -50,7 +50,7 @@ public class CommandeAchat {
 
     public void receptionner(List<ReceptionLigne> receptions) {
         receptions.forEach(r -> lignes.stream()
-                .filter(l -> l.produitId().equals(r.produitId()))
+                .filter(l -> l.getProduitId().equals(r.produitId()))
                 .findFirst().ifPresent(l -> l.receptionner(r.quantiteRecue())));
         var allSoldees = lignes.stream().allMatch(LigneCommande::estSoldee);
         this.statut = allSoldees ? Statut.RECUE : Statut.PARTIELLEMENT_RECUE;
@@ -66,7 +66,7 @@ public class CommandeAchat {
     }
 
     private void recalculerMontants() {
-        this.montantHT = lignes.stream().map(l -> l.prixUnitaire().multiply(l.quantiteCommandee())).reduce(BigDecimal.ZERO, BigDecimal::add);
+        this.montantHT = lignes.stream().map(l -> l.getPrixUnitaire().multiply(l.getQuantiteCommandee())).reduce(BigDecimal.ZERO, BigDecimal::add);
         this.montantTTC = montantHT.multiply(new BigDecimal("1.20"));
     }
 
@@ -76,8 +76,19 @@ public class CommandeAchat {
         return e;
     }
 
-    public record LigneCommande(UUID id, UUID produitId, BigDecimal quantiteCommandee, BigDecimal prixUnitaire) {
-        private static BigDecimal quantiteRecue = BigDecimal.ZERO;
+    public static class LigneCommande {
+        @Getter private final UUID id;
+        @Getter private final UUID produitId;
+        @Getter private final BigDecimal quantiteCommandee;
+        @Getter private final BigDecimal prixUnitaire;
+        @Getter private BigDecimal quantiteRecue = BigDecimal.ZERO;
+
+        public LigneCommande(UUID id, UUID produitId, BigDecimal quantiteCommandee, BigDecimal prixUnitaire) {
+            this.id = id;
+            this.produitId = produitId;
+            this.quantiteCommandee = quantiteCommandee;
+            this.prixUnitaire = prixUnitaire;
+        }
 
         public void receptionner(BigDecimal q) {
             this.quantiteRecue = quantiteRecue.add(q);

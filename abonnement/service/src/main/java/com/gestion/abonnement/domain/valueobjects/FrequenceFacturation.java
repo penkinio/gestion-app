@@ -8,17 +8,18 @@ public enum FrequenceFacturation {
     MENSUEL(1), ANNUEL(12), BIENNAL(24);
 
     private final int mois;
+    private final BigDecimal facteurMRR;
 
     FrequenceFacturation(int m) {
         this.mois = m;
+        this.facteurMRR = BigDecimal.ONE.divide(BigDecimal.valueOf(m), 10, RoundingMode.HALF_UP);
     }
 
     public LocalDate prochainRenouvellement(LocalDate base) {
         return base.plusMonths(mois);
     }
 
-
     public BigDecimal facteurMRR() {
-        return BigDecimal.ONE.divide(BigDecimal.valueOf(mois), 6, RoundingMode.HALF_UP);
+        return facteurMRR;
     }
 }

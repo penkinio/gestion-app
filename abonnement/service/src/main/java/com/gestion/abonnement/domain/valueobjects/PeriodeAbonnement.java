@@ -8,8 +8,7 @@ import java.util.Objects;
 public record PeriodeAbonnement(LocalDate debut, LocalDate fin) {
     public static PeriodeAbonnement of(LocalDate d, LocalDate f) {
         Objects.requireNonNull(d);
-        Objects.requireNonNull(f);
-        if (d.isAfter(f)) throw new IllegalArgumentException("Debut apres fin");
+        if (f != null && d.isAfter(f)) throw new IllegalArgumentException("Debut apres fin");
         return new PeriodeAbonnement(d, f);
     }
 

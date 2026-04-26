@@ -22,6 +22,23 @@
         <result property="montantPeriodicite" column="montant_periodicite"/>
         <result property="promoPct" column="promo_pct"/>
         <result property="renouvellementAuto" column="renouvellement_auto"/>
+        <result property="nbEchecsPaiement" column="nb_echecs_paiement"/>
+    </resultMap>
+
+    <resultMap id="PaiementAbonnementResultMap"
+               type="com.gestion.abonnement.infrastructure.persistence.entity.PaiementAbonnementEntity">
+        <id property="id" column="id"
+            typeHandler="com.gestion.abonnement.application.handlers.UUIDTypeHandler"/>
+        <result property="abonnementId" column="abonnement_id"
+                typeHandler="com.gestion.abonnement.application.handlers.UUIDTypeHandler"/>
+        <result property="datePaiement" column="date_paiement"/>
+        <result property="datePeriodeDebut" column="date_periode_debut"/>
+        <result property="datePeriodeFin" column="date_periode_fin"/>
+        <result property="montant" column="montant"/>
+        <result property="statut" column="statut"/>
+        <result property="modePaiement" column="mode_paiement"/>
+        <result property="reference" column="reference"/>
+        <result property="tentativeNum" column="tentative_num"/>
     </resultMap>
 
     <!-- SELECT par id -->
@@ -29,6 +46,30 @@
         SELECT *
         FROM abn.abonnement
         WHERE id = #{id, typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}
+    </select>
+
+    <!-- SELECT par client -->
+    <select id="findByClient" resultMap="AbonnementResultMap">
+        SELECT *
+        FROM abn.abonnement
+        WHERE client_id = #{clientId, typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}
+    </select>
+
+    <!-- SELECT par statut -->
+    <select id="findByStatut" resultMap="AbonnementResultMap">
+        SELECT *
+        FROM abn.abonnement
+        WHERE statut = #{statut}
+        ORDER BY numero
+    </select>
+
+    <!-- SELECT dus au renouvellement -->
+    <select id="findDusAuRenouvellement" resultMap="AbonnementResultMap">
+        SELECT *
+        FROM abn.abonnement
+        WHERE statut = 'ACTIF'
+          AND renouvellement_auto = true
+          AND prochaine_facturation &lt;= #{date}
     </select>
 
     <!-- SELECT tous -->
@@ -41,7 +82,7 @@
     <insert id="insert" parameterType="com.gestion.abonnement.infrastructure.persistence.entity.AbonnementEntity">
         INSERT INTO abn.abonnement (id, client_id, plan_id, numero, statut, frequence,
                                     date_debut, date_fin, prochaine_facturation,
-                                    montant_periodicite, promo_pct, renouvellement_auto)
+                                    montant_periodicite, promo_pct, renouvellement_auto, nb_echecs_paiement)
         VALUES (#{id,                   typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
                 #{clientId,             typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
                 #{planId,               typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
@@ -53,7 +94,8 @@
                 #{prochaineFacturation},
                 #{montantPeriodicite},
                 #{promoPct},
-                #{renouvellementAuto})
+                #{renouvellementAuto},
+                #{nbEchecsPaiement})
     </insert>
 
     <!-- UPDATE -->
@@ -68,7 +110,9 @@
             prochaine_facturation = #{prochaineFacturation},
             montant_periodicite   = #{montantPeriodicite},
             promo_pct             = #{promoPct},
-            renouvellement_auto   = #{renouvellementAuto}
+            renouvellement_auto   = #{renouvellementAuto},
+            nb_echecs_paiement    = #{nbEchecsPaiement},
+            updated_at            = NOW()
         WHERE id = #{id, typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}
     </update>
 
@@ -78,5 +122,34 @@
         FROM abn.abonnement
         WHERE id = #{id, typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}
     </delete>
+
+    <!-- PAIEMENTS -->
+    <select id="findPaiements" resultMap="PaiementAbonnementResultMap">
+        SELECT *
+        FROM abn.paiement_abonnement
+        WHERE abonnement_id = #{abonnementId, typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}
+        ORDER BY date_paiement DESC
+    </select>
+
+    <insert id="insertPaiement" parameterType="com.gestion.abonnement.infrastructure.persistence.entity.PaiementAbonnementEntity">
+        INSERT INTO abn.paiement_abonnement (id, abonnement_id, date_paiement, date_periode_debut, date_periode_fin,
+                                             montant, statut, mode_paiement, reference, tentative_num)
+        VALUES (#{id,            typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
+                #{abonnementId,  typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler},
+                #{datePaiement},
+                #{datePeriodeDebut},
+                #{datePeriodeFin},
+                #{montant},
+                #{statut},
+                #{modePaiement},
+                #{reference},
+                #{tentativeNum})
+    </insert>
+
+    <update id="updateStatutPaiement" parameterType="com.gestion.abonnement.infrastructure.persistence.entity.PaiementAbonnementEntity">
+        UPDATE abn.paiement_abonnement
+        SET statut = #{statut}
+        WHERE id = #{id, typeHandler=com.gestion.abonnement.application.handlers.UUIDTypeHandler}
+    </update>
 
 </mapper>

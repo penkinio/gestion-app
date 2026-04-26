@@ -5,6 +5,8 @@ import java.math.RoundingMode;
 import java.util.Objects;
 
 public record Prix(BigDecimal prixHT, BigDecimal tauxTVA) {
+    private static final BigDecimal CENT = BigDecimal.valueOf(100);
+
     public static Prix of(BigDecimal ht, BigDecimal taux) {
         Objects.requireNonNull(ht);
         Objects.requireNonNull(taux);
@@ -13,12 +15,12 @@ public record Prix(BigDecimal prixHT, BigDecimal tauxTVA) {
     }
 
     public BigDecimal calculerTTC() {
-        return prixHT.multiply(BigDecimal.ONE.add(tauxTVA.divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP)))
+        return prixHT.multiply(BigDecimal.ONE.add(tauxTVA.divide(CENT, 4, RoundingMode.HALF_UP)))
                 .setScale(4, RoundingMode.HALF_UP);
     }
 
     public Prix appliquerRemise(BigDecimal pct) {
-        var c = BigDecimal.ONE.subtract(pct.divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP));
+        var c = BigDecimal.ONE.subtract(pct.divide(CENT, 4, RoundingMode.HALF_UP));
         return Prix.of(prixHT.multiply(c).setScale(4, RoundingMode.HALF_UP), tauxTVA);
     }
 }

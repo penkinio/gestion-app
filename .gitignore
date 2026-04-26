@@ -19,3 +19,4 @@ mcp-client/service/HELP.md
 mcp-client/service/mvnw.cmd
 mcp-client/service/mvnw
 mcp-client/service/target
+node_modules
