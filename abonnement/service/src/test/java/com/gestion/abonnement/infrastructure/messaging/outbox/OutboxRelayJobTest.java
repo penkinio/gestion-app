@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
+import java.util.UUID;
 
 import static org.mockito.Mockito.*;
 
@@ -28,7 +29,9 @@ class OutboxRelayJobTest {
     @Test
     void shouldRelayUnpublishedEvents() {
         OutboxEventEntity event1 = new OutboxEventEntity();
+        event1.setId(UUID.randomUUID());
         OutboxEventEntity event2 = new OutboxEventEntity();
+        event2.setId(UUID.randomUUID());
         when(mapper.findUnpublished()).thenReturn(List.of(event1, event2));
 
         relayJob.relay();

@@ -41,11 +41,23 @@
         <testng.version>7.10.2</testng.version>
         <spring-ai.version>1.0.0-M6</spring-ai.version>
         <spring-boot.version>3.3.6</spring-boot.version>
+        <byte-buddy.version>1.18.8</byte-buddy.version>
     </properties>
 
     <!-- ✅ UNIQUEMENT dependencyManagement ici -->
     <dependencyManagement>
         <dependencies>
+
+            <dependency>
+                <groupId>net.bytebuddy</groupId>
+                <artifactId>byte-buddy</artifactId>
+                <version>${byte-buddy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.bytebuddy</groupId>
+                <artifactId>byte-buddy-agent</artifactId>
+                <version>${byte-buddy.version}</version>
+            </dependency>
 
             <!-- Spring Boot BOM — gère toutes les versions Spring -->
             <dependency>
